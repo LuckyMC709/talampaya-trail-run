@@ -11,4 +11,11 @@ Las inscripciones (con la declaración jurada aceptada) se guardan en una planil
 5. Autorizar los permisos que pide Google y copiar la **URL de la aplicación web** (termina en `/exec`).
 6. Pegar esa URL en `js/data.js`, en `formEndpoint: "..."`, y subir el cambio.
 
-Cada inscripción aparece como una fila nueva en la hoja "Inscripciones", con fecha, datos personales, distancia, contacto de emergencia y la aceptación de la declaración jurada.
+Cada inscripción recibe un número correlativo (TTR-0001, TTR-0002...), avisa por mail a equipo.rv.trailruning@gmail.com y le manda al corredor un mail de confirmación con su número. Además aparece como una fila nueva en la hoja "Inscripciones", con fecha, datos personales, distancia, contacto de emergencia y la aceptación de la declaración jurada.
+
+## Cómo organizar las inscripciones
+
+- **Estado de pago**: cambiarlo a *Pagado* cuando se acredita el pago (también hay *Pendiente*, *Becado* y *Baja*).
+- **Kit entregado**: marcar *Sí* en la acreditación.
+- **Notas**: el sistema escribe *POSIBLE DUPLICADO* si entra el mismo DNI dos veces en la misma distancia.
+- Para ver por distancia: Datos → Crear un filtro, y filtrar la columna *Distancia*.
