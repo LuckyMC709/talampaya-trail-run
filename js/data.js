@@ -14,7 +14,7 @@ window.TTR = {
   // Dirección donde llegan las inscripciones (ver formulario/README.md).
   // Pegá acá la URL de la "aplicación web" de Google Apps Script. Mientras esté vacía,
   // el formulario funciona en modo prueba y no guarda nada.
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyatSoMkROs7XjYBQ2aKaUXiYEqo8noPMmy2aG1QnLzGAYZYZ4b5YLGgnVQ-umUeZyh/exec",
 
   races: [
     {
