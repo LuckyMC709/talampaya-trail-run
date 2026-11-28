@@ -272,7 +272,84 @@
     const next = $$(".price", prices).find(p => !p.classList.contains("is-past"));
     if (next) next.classList.add("is-current");
   }
-  if (D.signupUrl) $("#signupLink").href = D.signupUrl;
+
+
+  /* ---------- Formulario de inscripción ---------- */
+  const form = $("#regform");
+  if (form) {
+    const chips = $("#distChips");
+    D.races.forEach(r => chips.insertAdjacentHTML("beforeend",
+      `<label><input type="radio" name="distancia" value="${r.short}" required><span><b>${r.short}</b><em>${r.name.replace(/^Circuito /, "").replace(/ · .*/, "")}</em></span></label>`));
+    // Pasos activos según la parte del formulario en foco
+    const stepsLi = $$(".form-steps li");
+    $$("fieldset", form).forEach((fs, i) => fs.addEventListener("focusin", () => stepsLi.forEach((li, j) => li.classList.toggle("is-on", j <= i))));
+    if (stepsLi[0]) stepsLi[0].classList.add("is-on");
+
+    const msg = $("#regMsg");
+    const age = v => {
+      const b = new Date(v), n = new Date();
+      let a = n.getFullYear() - b.getFullYear();
+      if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--;
+      return a;
+    };
+    const clearBad = el => { if (el && el.classList) el.classList.toggle("is-invalid", false); };
+    form.addEventListener("input", e => {
+      clearBad(e.target);
+      clearBad(e.target.closest(".f-check"));
+      clearBad(e.target.closest(".f-chips"));
+    });
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      msg.className = "regform__msg"; msg.textContent = "";
+      let first = null;
+      $$("input,select,textarea", form).forEach(el => {
+        if (el.type === "radio") return;
+        const bad = !el.checkValidity();
+        const box = el.type === "checkbox" ? el.closest(".f-check") : el;
+        box.classList.toggle("is-invalid", bad);
+        if (bad && !first) first = el;
+      });
+      if (!form.distancia.value) { chips.classList.add("is-invalid"); first = first || chips.querySelector("input"); }
+      if (form.nacimiento.value && age(form.nacimiento.value) < 16) {
+        form.nacimiento.classList.add("is-invalid"); first = first || form.nacimiento;
+        msg.textContent = "La edad mínima para participar es 16 años (a confirmar en el reglamento).";
+      }
+      if (first) {
+        msg.classList.add("is-err");
+        if (!msg.textContent) msg.textContent = "Revisá los campos marcados en rojo.";
+        first.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        setTimeout(() => first.focus({ preventScroll: true }), 400);
+        return;
+      }
+      const data = new FormData(form);
+      data.set("ddjj_aceptada", "SI");
+      data.set("imagen", form.imagen.checked ? "SI" : "NO");
+      data.set("fecha_envio", new Date().toLocaleString("es-AR"));
+      const btn = $("button[type=submit]", form);
+      btn.disabled = true; btn.textContent = "Enviando…";
+      try {
+        if (D.formEndpoint) {
+          await fetch(D.formEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+        } else {
+          console.info("Modo prueba: formulario sin conectar", Object.fromEntries(data));
+          await new Promise(r => setTimeout(r, 600));
+        }
+        const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        form.innerHTML = `<div class="regform__done">
+          <h3>¡Listo, ${esc(data.get("nombre"))}!</h3>
+          <p>Recibimos tu inscripción a la distancia <b>${esc(data.get("distancia"))}</b> y tu declaración jurada.</p>
+          <p>Te vamos a escribir a <b>${esc(data.get("email"))}</b> con los datos de pago y los próximos pasos.</p>
+          ${D.formEndpoint ? "" : '<p class="tbc-note">Modo prueba: el formulario todavía no está conectado, así que estos datos no se guardaron.</p>'}
+        </div>`;
+        form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "Enviar inscripción";
+        msg.classList.add("is-err");
+        msg.textContent = "No pudimos enviar el formulario. Probá de nuevo en unos minutos.";
+      }
+    });
+  }
 
   /* ---------- Créditos ---------- */
   $("#credits").innerHTML = D.credits.map(c =>
@@ -295,8 +372,16 @@
     const p = Math.min(1, Math.max(0, -r.top / total));
     const stage = track.parentElement.getBoundingClientRect();
     const tw = evoSvg.getBoundingClientRect().width;
-    const shift = Math.max(0, tw - stage.width + stage.width * .1);
-    track.style.transform = `translate3d(${-p * shift + stage.width * .05}px,-50%,0)`;
+    // Centra en pantalla la figura que se está dibujando
+    const centers = [380, 800, 1380, 1960], scale = tw / 2400;
+    let cx = centers[0];
+    for (let i = 0; i < figStart.length; i++) {
+      const a = figStart[i], b = i < figStart.length - 1 ? figStart[i + 1] : 1;
+      if (p >= a) cx = i < centers.length - 1 ? centers[i] + (centers[i + 1] - centers[i]) * Math.min(1, Math.max(0, (p - (b - .07)) / .07)) : centers[i];
+    }
+    const minX = Math.min(0, stage.width - tw);
+    const x = Math.max(minX, Math.min(0, stage.width / 2 - cx * scale));
+    track.style.transform = `translate3d(${x}px,-50%,0)`;
     evoBar.style.transform = `scaleX(${p})`;
     let active = 0;
     figStart.forEach((s, i) => { if (p >= s) active = i; });

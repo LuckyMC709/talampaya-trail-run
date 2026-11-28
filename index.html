@@ -368,8 +368,119 @@
       <!-- Se completa desde main.js -->
     </div>
     <div class="signup__cta reveal">
-      <a href="#" class="btn btn--orange btn--lg magnetic" id="signupLink">Ir al formulario de inscripción</a>
+      <a href="#formulario" class="btn btn--orange btn--lg magnetic" id="signupLink">Completar inscripción</a>
       <p>Incluye remera técnica, número, chip de cronometraje, hidratación, medalla finisher y seguro.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FORMULARIO + DECLARACIÓN JURADA ============ -->
+<section class="form-sec" id="formulario">
+  <div class="container form-sec__grid">
+    <div class="form-sec__intro">
+      <p class="eyebrow reveal">Formulario de inscripción</p>
+      <h2 class="h2 reveal">Sumate a<br>la carrera</h2>
+      <p class="section-sub reveal">Completá tus datos. Al enviar el formulario firmás la declaración jurada de salud y deslinde de responsabilidad.</p>
+      <ol class="form-steps reveal">
+        <li><b>1</b> Tus datos</li>
+        <li><b>2</b> Carrera y emergencia</li>
+        <li><b>3</b> Declaración jurada</li>
+      </ol>
+    </div>
+
+    <form class="regform" id="regform" novalidate>
+      <fieldset>
+        <legend>1 · Tus datos</legend>
+        <div class="f-row">
+          <label>Nombre<input name="nombre" required autocomplete="given-name"></label>
+          <label>Apellido<input name="apellido" required autocomplete="family-name"></label>
+        </div>
+        <div class="f-row">
+          <label>DNI<input name="dni" required inputmode="numeric" pattern="[0-9.]{7,10}" placeholder="Sin puntos"></label>
+          <label>Fecha de nacimiento<input name="nacimiento" type="date" required></label>
+        </div>
+        <div class="f-row">
+          <label>Género
+            <select name="genero" required><option value="">Elegí</option><option>Femenino</option><option>Masculino</option><option>No binario</option><option>Prefiero no decir</option></select>
+          </label>
+          <label>Ciudad y provincia<input name="ciudad" required autocomplete="address-level2"></label>
+        </div>
+        <div class="f-row">
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Celular<input name="telefono" type="tel" required autocomplete="tel" placeholder="Ej: 380 4123456"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2 · Carrera y emergencia</legend>
+        <div class="f-label">Distancia</div>
+        <div class="f-chips" id="distChips"><!-- Se completa desde main.js --></div>
+        <div class="f-row">
+          <label>Talle de remera
+            <select name="talle" required><option value="">Elegí</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+          </label>
+          <label>Equipo o running team <small>(opcional)</small><input name="equipo"></label>
+        </div>
+        <div class="f-row">
+          <label>Grupo sanguíneo
+            <select name="sangre" required><option value="">Elegí</option><option>0+</option><option>0−</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>No sé</option></select>
+          </label>
+          <label>Obra social o prepaga<input name="obra_social" required placeholder="Si no tenés, poné “No”"></label>
+        </div>
+        <label>Alergias, medicación o condiciones de salud a tener en cuenta <small>(opcional)</small><textarea name="salud" rows="2"></textarea></label>
+        <div class="f-row">
+          <label>Contacto de emergencia<input name="emergencia_nombre" required placeholder="Nombre y vínculo"></label>
+          <label>Teléfono de emergencia<input name="emergencia_tel" type="tel" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3 · Declaración jurada y deslinde de responsabilidad</legend>
+        <div class="ddjj" tabindex="0" aria-label="Texto de la declaración jurada">
+          <p>Por la presente, y con carácter de <b>declaración jurada</b>, manifiesto que:</p>
+          <ol>
+            <li>Me encuentro en buen estado de salud y en condiciones físicas y psíquicas aptas para participar de la carrera en la distancia elegida. Me realicé los controles médicos necesarios y no tengo ninguna contraindicación para la actividad física intensa.</li>
+            <li>Conozco que la competencia se desarrolla en un ambiente natural de desierto y montaña, con calor, frío, viento, terreno irregular y zonas alejadas de centros de atención médica, y acepto los riesgos propios de la actividad.</li>
+            <li>Asumo la responsabilidad total por mi salud y por cualquier lesión, accidente o daño que pudiera sufrir durante la carrera o en relación con ella, y libero de toda responsabilidad a la organización, Fundación Equipo de Montaña, auspiciantes, Parque Nacional Talampaya y autoridades, salvo dolo o culpa grave de su parte.</li>
+            <li>Me comprometo a llevar el equipo obligatorio, a respetar el reglamento, las indicaciones del personal de la organización, del personal médico y de los guardaparques, y a no salir del trazado marcado.</li>
+            <li>Autorizo a la organización a brindarme asistencia médica de urgencia y a trasladarme a un centro de salud si fuera necesario.</li>
+            <li>Me comprometo a cuidar el patrimonio natural y cultural del parque: no dejo residuos ni toco petroglifos ni formaciones.</li>
+            <li>Los datos que completé son verdaderos. Si soy menor de 18 años, este formulario debe ser completado y firmado por mi madre, padre o tutor.</li>
+          </ol>
+          <p class="tbc-note">Texto de referencia. Conviene que el organizador lo revise con su asesor legal antes de abrir las inscripciones.</p>
+        </div>
+        <label class="f-check"><input type="checkbox" name="ddjj_salud" required><span>Declaro bajo juramento que estoy en condiciones de salud aptas para correr y me hago responsable de mi salud.</span></label>
+        <label class="f-check"><input type="checkbox" name="ddjj_deslinde" required><span>Leí y acepto el deslinde de responsabilidad y el reglamento de la carrera.</span></label>
+        <label class="f-check"><input type="checkbox" name="imagen"><span>Autorizo el uso de fotos y videos en los que aparezca, para difusión de la carrera. <small>(opcional)</small></span></label>
+        <label>Firma: escribí tu nombre completo como aclaración<input name="firma" required placeholder="Nombre y apellido"></label>
+      </fieldset>
+
+      <div class="regform__foot">
+        <button type="submit" class="btn btn--orange btn--lg">Enviar inscripción</button>
+        <p class="regform__msg" id="regMsg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ORGANIZA Y PRODUCE ============ -->
+<section class="org" id="organiza">
+  <div class="container org__grid">
+    <div class="org__photo reveal">
+      <!-- Reemplazar por una foto de Raúl: img/raul-vergara.webp -->
+      <div class="org__initials" aria-hidden="true">RV</div>
+    </div>
+    <div class="org__body">
+      <p class="eyebrow eyebrow--dark reveal">Organiza y produce</p>
+      <h2 class="org__name reveal">Raúl Vergara</h2>
+      <p class="org__role reveal">Presidente de la Fundación Equipo de Montaña</p>
+      <div class="org__bio reveal">
+        <p>Raúl Vergara preside la <b>Fundación Equipo de Montaña</b> <span class="fill">[año de fundación y ciudad]</span>, una organización dedicada a promover el deporte de montaña, el respeto por la naturaleza y el encuentro de la comunidad al aire libre.</p>
+        <p>Con <span class="fill">[años]</span> de experiencia en <span class="fill">[montañismo / trail running / organización de eventos]</span>, Raúl conoce de primera mano lo que significa moverse en ambientes exigentes como los de La Rioja. <span class="fill">[Logros, carreras o expediciones destacadas]</span>.</p>
+        <p>Talampaya Trail Run nace de esa experiencia: una carrera pensada para que corredores de todos los niveles vivan uno de los paisajes más impresionantes del país, con seguridad y cuidando el parque.</p>
+      </div>
+      <blockquote class="org__quote reveal">“<span class="fill">[Una frase de Raúl sobre por qué organiza la carrera]</span>”</blockquote>
     </div>
   </div>
 </section>
@@ -379,10 +490,10 @@
   <div class="container">
     <p class="eyebrow eyebrow--dark reveal">Acompañan</p>
     <div class="partners__main reveal">
-      <div class="logo-slot logo-slot--main" title="Logo oficial de Presidencia de la Nación (pendiente de autorización y archivo oficial)">
-        <!-- Reemplazar por el archivo oficial del logo de Presidencia de la Nación -->
-        <span class="logo-slot__oval"></span>
-        <span>Presidencia de la Nación</span>
+      <!-- Logo oficial: guardar el archivo que entregue Presidencia como img/logo-presidencia.png -->
+      <div class="logo-slot logo-slot--main" id="presSlot">
+        <img class="partners__pres" src="img/logo-presidencia.png" alt="Presidencia de la Nación" onerror="this.remove();document.getElementById('presSlot').classList.add('is-empty')">
+        <span class="logo-slot__oval"></span><span class="logo-slot__txt">Presidencia de la Nación</span>
       </div>
     </div>
     <div class="partners__row reveal">
@@ -407,6 +518,7 @@
         <span class="nav__logo-sub">TRAIL RUN</span>
       </div>
       <p class="footer__tag">La Rioja · Argentina</p>
+      <p class="footer__org">Organiza y produce<br><b>Raúl Vergara</b> · Fundación Equipo de Montaña</p>
     </div>
     <div>
       <h5>Seguinos</h5>

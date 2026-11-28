@@ -153,7 +153,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);margin:0;line-height:1.02;letter-spaci
 .race-tab[aria-selected="true"] b{color:var(--orange)}
 .race-panel{display:grid;grid-template-columns:1fr 1.15fr;background:var(--black);color:var(--ivory);border-radius:calc(var(--radius) + 6px);overflow:hidden;min-height:560px}
 .race-panel__media{position:relative;overflow:hidden}
-.race-panel__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .45s}
+.race-panel__media img{width:100%;height:100%;object-fit:cover;object-position:50% 75%;transition:transform 1.2s var(--ease),opacity .45s}
 .race-panel__media img.is-swapping{opacity:0;transform:scale(1.06)}
 .race-panel__badge{position:absolute;left:20px;top:20px;background:var(--orange);color:var(--black);font-family:var(--display);font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:12px;letter-spacing:.14em;padding:8px 14px;border-radius:99px}
 .race-panel__body{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column}
@@ -334,6 +334,86 @@ h1,h2,h3,h4,h5{font-family:var(--display);margin:0;line-height:1.02;letter-spaci
 .footer__credits li{break-inside:avoid;margin-bottom:4px}
 .footer__credits li a{text-decoration:underline}
 .footer__legal{margin-top:16px}
+
+
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+.form-sec{background:var(--black);color:var(--ivory);padding:clamp(90px,12vw,150px) 0}
+.form-sec__grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(30px,6vw,90px);align-items:start}
+.form-sec__intro{position:sticky;top:110px}
+.form-sec__intro .h2{font-size:clamp(40px,5.2vw,76px)}
+.form-steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
+.form-steps li{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-stretch:105%;font-size:15px;color:rgba(248,245,238,.55);transition:color .3s}
+.form-steps li b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(248,245,238,.3);font-size:14px;transition:.3s}
+.form-steps li.is-on{color:var(--ivory)}
+.form-steps li.is-on b{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.regform{background:#201d1b;border:1px solid rgba(248,245,238,.08);border-radius:calc(var(--radius) + 6px);padding:clamp(22px,4vw,44px)}
+.regform fieldset{border:0;padding:0;margin:0 0 34px}
+.regform legend{font-family:var(--display);font-weight:900;font-stretch:95%;text-transform:uppercase;font-size:clamp(20px,2.2vw,26px);color:var(--orange);margin-bottom:18px;padding:0}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.regform label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.04em;color:var(--sand);margin-bottom:14px}
+.regform label small{color:rgba(248,245,238,.45)}
+.regform input:not([type=checkbox]),.regform select,.regform textarea{font:inherit;font-size:16px;color:var(--ivory);background:rgba(248,245,238,.05);border:1.5px solid rgba(248,245,238,.15);border-radius:12px;padding:13px 14px;transition:border-color .25s,background .25s;width:100%;min-width:0}
+.regform select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--sand) 50%),linear-gradient(135deg,var(--sand) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.regform select option{color:var(--black)}
+.regform input:focus,.regform select:focus,.regform textarea:focus{outline:none;border-color:var(--orange);background:rgba(231,123,50,.07)}
+.regform input[type=date]{color-scheme:dark}
+.regform .is-invalid{border-color:#ff6b57!important}
+.f-label{font-size:13px;letter-spacing:.04em;color:var(--sand);margin-bottom:8px}
+.f-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.f-chips label{margin:0;cursor:pointer}
+.f-chips input{position:absolute;opacity:0;pointer-events:none}
+.f-chips span{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:14px;border:1.5px solid rgba(248,245,238,.15);transition:.25s;text-align:center}
+.f-chips span b{font-family:var(--display);font-size:26px;font-weight:900;color:var(--ivory);line-height:1}
+.f-chips span em{font-style:normal;font-size:11px;color:rgba(248,245,238,.6);margin-top:4px}
+.f-chips input:checked + span{background:var(--orange);border-color:var(--orange)}
+.f-chips input:checked + span b,.f-chips input:checked + span em{color:var(--black)}
+.f-chips input:focus-visible + span{outline:3px solid var(--sand);outline-offset:2px}
+.f-chips.is-invalid span{border-color:#ff6b57}
+.ddjj{max-height:260px;overflow:auto;background:var(--ivory);color:var(--black);border-radius:14px;padding:20px 22px;font-size:14px;line-height:1.55;margin-bottom:18px}
+.ddjj ol{padding-left:20px;margin:0 0 10px}
+.ddjj li{margin-bottom:8px}
+.regform .f-check{flex-direction:row;align-items:flex-start;gap:12px;font-size:15px;letter-spacing:0;color:var(--ivory);cursor:pointer}
+.f-check input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange)}
+.f-check.is-invalid span{color:#ff8a7a}
+.regform__foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.regform__msg{margin:0;font-size:15px}
+.regform__msg.is-ok{color:#8fd694}.regform__msg.is-err{color:#ff8a7a}
+.regform__done{text-align:center;padding:40px 10px}
+.regform__done h3{font-size:clamp(30px,4vw,46px);text-transform:uppercase;font-weight:900;color:var(--orange);margin-bottom:12px}
+
+/* =========================================================
+   ORGANIZA Y PRODUCE
+   ========================================================= */
+.org{background:var(--sand);padding:clamp(90px,12vw,150px) 0}
+.org__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:center}
+.org__photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,var(--terra),var(--black));display:grid;place-items:center;position:relative}
+.org__photo img{width:100%;height:100%;object-fit:cover}
+.org__initials{font-family:var(--display);font-weight:900;font-size:clamp(90px,14vw,180px);color:rgba(248,245,238,.9);letter-spacing:-.04em}
+.org__name{font-size:clamp(44px,6.5vw,90px);font-weight:900;font-stretch:88%;text-transform:uppercase;letter-spacing:-.02em}
+.org__role{font-family:var(--display);font-weight:700;font-stretch:115%;text-transform:uppercase;letter-spacing:.12em;color:var(--terra);margin:10px 0 26px;font-size:15px}
+.org__bio p{font-size:18px;margin:0 0 14px;max-width:620px}
+.org__quote{margin:26px 0 0;padding-left:22px;border-left:4px solid var(--terra);font-family:var(--display);font-weight:800;font-stretch:95%;font-size:clamp(20px,2.2vw,26px);line-height:1.25}
+.fill{background:rgba(170,64,39,.14);color:var(--terra-dark);border-radius:6px;padding:0 5px;font-style:italic}
+
+/* logo presidencia */
+.partners__pres{height:clamp(56px,8vw,84px);width:auto}
+#presSlot:not(.is-empty){border:0;min-height:0}
+#presSlot:not(.is-empty) .logo-slot__oval,#presSlot:not(.is-empty) .logo-slot__txt{display:none}
+.footer__org{margin:18px 0 0;font-size:14px;color:rgba(248,245,238,.75);line-height:1.5}
+.footer__org b{color:var(--ivory)}
+
+@media (max-width:1000px){
+  .form-sec__grid,.org__grid{grid-template-columns:1fr}
+  .form-sec__intro{position:static}
+  .form-steps{display:none}
+  .org__photo{max-width:260px;aspect-ratio:1}
+}
+@media (max-width:600px){
+  .f-row{grid-template-columns:1fr;gap:0}
+  .f-chips{grid-template-columns:repeat(2,1fr)}
+}
 
 /* ---------- botón flotante ---------- */
 .fab{display:none}
