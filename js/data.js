@@ -5,15 +5,15 @@
    SUPUESTOS hasta que el organizador los confirme.
    ========================================================= */
 window.TTR = {
-  // Fecha y hora de largada (hora argentina, UTC-3). SUPUESTO.
-  raceDate: "2027-05-15T07:00:00-03:00",
+  // Fecha y hora de largada (hora argentina, UTC-3). Confirmada por el organizador: 15/04/2027. Hora: SUPUESTO.
+  raceDate: "2027-04-15T07:00:00-03:00",
 
   // Link al formulario de inscripción (Google Forms, plataforma de inscripción, etc.)
   signupUrl: "",
 
   races: [
     {
-      short: "42K", tag: "Maratón de montaña", name: "Gran Cañón 42K", level: "Experto",
+      short: "42K", tag: "Maratón de montaña", name: "Maratón Talampaya 42K", level: "Experto",
       km: 42, dplus: 900, start: "07:00", cut: "8", price: 65000,
       img: "img/race-42.webp", alt: "Corredores avanzando por el fondo arenoso del cañón",
       desc: "La vuelta completa: entrás por la Puerta del Cañón, corrés bajo los paredones más altos y volvés por las quebradas laterales con vista al valle abierto.",
@@ -29,20 +29,20 @@ window.TTR = {
       marks: [[3, "Petroglifos"], [11, "Paredones"]]
     },
     {
-      short: "10K", tag: "Trail corto", name: "Quebrada 10K", level: "Todos los niveles",
-      km: 10, dplus: 180, start: "09:00", cut: "2,5", price: 38000,
-      img: "img/race-10.webp", alt: "Pasillo entre paredes rojas en el cañón",
+      short: "12K", tag: "Trail corto", name: "Quebrada 12K", level: "Todos los niveles",
+      km: 12, dplus: 220, start: "09:00", cut: "3", price: 40000,
+      img: "img/race-12.webp", alt: "Pasillo entre paredes rojas en el cañón",
       desc: "Ideal para tu primer trail. Una quebrada angosta, formaciones increíbles y llegada en el acceso al parque.",
-      profile: [1290, 1300, 1320, 1335, 1350, 1340, 1325, 1310, 1295],
-      marks: [[5, "Quebrada"]]
+      profile: [1290, 1300, 1320, 1335, 1350, 1365, 1340, 1325, 1310, 1295],
+      marks: [[6, "Quebrada"]]
     },
     {
-      short: "5K", tag: "Participativa", name: "Algarrobos 5K", level: "Familiar",
-      km: 5, dplus: 60, start: "09:30", cut: "1,5", price: 22000,
-      img: "img/race-5.webp", alt: "Bosque de algarrobos al pie de los cerros rojos",
+      short: "7K", tag: "Participativa", name: "Algarrobos 7K", level: "Familiar",
+      km: 7, dplus: 90, start: "09:30", cut: "2", price: 26000,
+      img: "img/race-7.webp", alt: "Bosque de algarrobos al pie de los cerros rojos",
       desc: "Corré o caminá con amigos y familia entre algarrobos centenarios. Sin apuro, pura experiencia Talampaya.",
       profile: [1290, 1298, 1310, 1318, 1305, 1292],
-      marks: [[2.5, "Algarrobos"]]
+      marks: [[3.5, "Algarrobos"]]
     }
   ],
 
@@ -56,7 +56,7 @@ window.TTR = {
       text: "Columnas talladas por el viento y el agua que parecen el frente de una iglesia gótica." },
     { name: "El Rey Mago", km: "42K", img: "img/spot-reymago.webp", alt: "Formación rocosa conocida como El Rey Mago",
       text: "Una de las esculturas naturales más famosas del parque, a mitad del recorrido largo." },
-    { name: "Quebradas", km: "10K · 21K · 42K", img: "img/spot-quebrada.webp", alt: "Formaciones de roca en una quebrada de Talampaya",
+    { name: "Quebradas", km: "12K · 21K · 42K", img: "img/spot-quebrada.webp", alt: "Formaciones de roca en una quebrada de Talampaya",
       text: "Pasillos angostos, piedras gigantes y sombra fresca antes de volver al sol." },
     { name: "Fauna del desierto", km: "Todo el parque", img: "img/spot-choique.webp", alt: "Choique caminando en la arena de Talampaya",
       text: "Choiques, guanacos, maras y cóndores. Si tenés suerte, alguno te acompaña un tramo." }
@@ -68,7 +68,7 @@ window.TTR = {
   // Etapas de precio (el precio base de cada distancia × factor). SUPUESTO.
   prices: [
     { name: "Preventa", label: "Hasta el 31 de diciembre", from: "2026-11-01", to: "2026-12-31", factor: 0.8 },
-    { name: "Etapa 1", label: "Enero a marzo", from: "2027-01-01", to: "2027-03-31", factor: 1 },
-    { name: "Etapa 2", label: "Abril hasta agotar cupos", from: "2027-04-01", to: "2027-05-10", factor: 1.2 }
+    { name: "Etapa 1", label: "Enero y febrero", from: "2027-01-01", to: "2027-02-28", factor: 1 },
+    { name: "Etapa 2", label: "Marzo hasta agotar cupos", from: "2027-03-01", to: "2027-04-10", factor: 1.2 }
   ]
 };
