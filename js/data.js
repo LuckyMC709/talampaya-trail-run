@@ -5,8 +5,8 @@
    SUPUESTOS hasta que el organizador los confirme.
    ========================================================= */
 window.TTR = {
-  // Fecha y hora de largada (hora argentina, UTC-3). Confirmada por el organizador: 15/04/2027. Hora: SUPUESTO.
-  raceDate: "2027-04-15T07:00:00-03:00",
+  // Fecha y hora de largada (hora argentina, UTC-3). Confirmada por el organizador: 11/04/2027. Hora: SUPUESTO.
+  raceDate: "2027-04-11T07:00:00-03:00",
 
   // Link al formulario de inscripción (Google Forms, plataforma de inscripción, etc.)
   signupUrl: "",
@@ -69,6 +69,6 @@ window.TTR = {
   prices: [
     { name: "Preventa", label: "Hasta el 31 de diciembre", from: "2026-11-01", to: "2026-12-31", factor: 0.8 },
     { name: "Etapa 1", label: "Enero y febrero", from: "2027-01-01", to: "2027-02-28", factor: 1 },
-    { name: "Etapa 2", label: "Marzo hasta agotar cupos", from: "2027-03-01", to: "2027-04-10", factor: 1.2 }
+    { name: "Etapa 2", label: "Marzo hasta agotar cupos", from: "2027-03-01", to: "2027-04-06", factor: 1.2 }
   ]
 };
