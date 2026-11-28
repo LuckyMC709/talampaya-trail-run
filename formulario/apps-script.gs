@@ -5,6 +5,8 @@
  * un mail de confirmación al corredor con su número.
  * Instrucciones en formulario/README.md
  */
+// ID de la planilla (lo que está entre /d/ y /edit en su dirección)
+const PLANILLA_ID = '1JOGkewvkBjn0YWuGCiYf9CYvMhJXcPQKX0QJYpBcmXI';
 const MAIL_ORGANIZACION = 'equipo.rv.trailruning@gmail.com';
 const WHATSAPP = '+54 9 3804 59-2633';
 
@@ -17,7 +19,7 @@ const CAMPOS = ['nombre', 'apellido', 'dni', 'nacimiento', 'genero', 'ciudad', '
   'emergencia_nombre', 'emergencia_tel', 'ddjj_salud', 'ddjj_deslinde', 'imagen', 'firma'];
 
 function hoja_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(PLANILLA_ID);
   let h = ss.getSheetByName('Inscripciones');
   if (!h) h = ss.insertSheet('Inscripciones');
   if (h.getLastRow() === 0) {
@@ -55,7 +57,7 @@ function doPost(e) {
       subject: `Nueva inscripción ${numero} · ${p.distancia} · ${p.nombre} ${p.apellido}`,
       htmlBody: `<p>Entró una inscripción nueva${repetida ? ' <b>(posible duplicado)</b>' : ''}.</p><table cellpadding="4">` +
         COLUMNAS.map((c, i) => `<tr><td><b>${c}</b></td><td>${fila[i] instanceof Date ? fila[i].toLocaleString('es-AR') : fila[i]}</td></tr>`).join('') +
-        `</table><p>Planilla: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}</p>`
+        `</table><p>Planilla: ${SpreadsheetApp.openById(PLANILLA_ID).getUrl()}</p>`
     });
 
     if (p.email) {

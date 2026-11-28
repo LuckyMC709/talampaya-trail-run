@@ -389,7 +389,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);margin:0;line-height:1.02;letter-spaci
 .org{background:var(--sand);padding:clamp(90px,12vw,150px) 0}
 .org__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:center}
 .org__photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,var(--terra),var(--black));display:grid;place-items:center;position:relative}
-.org__photo img{width:100%;height:100%;object-fit:cover}
+.org__photo img{width:100%;height:100%;object-fit:cover;object-position:45% 50%}
 .org__initials{font-family:var(--display);font-weight:900;font-size:clamp(90px,14vw,180px);color:rgba(248,245,238,.9);letter-spacing:-.04em}
 .org__name{font-size:clamp(44px,6.5vw,90px);font-weight:900;font-stretch:88%;text-transform:uppercase;letter-spacing:-.02em}
 .org__role{font-family:var(--display);font-weight:700;font-stretch:115%;text-transform:uppercase;letter-spacing:.12em;color:var(--terra);margin:10px 0 26px;font-size:15px}
@@ -403,7 +403,9 @@ h1,h2,h3,h4,h5{font-family:var(--display);margin:0;line-height:1.02;letter-spaci
 .train{margin-top:clamp(60px,8vw,100px);display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(24px,4vw,60px);align-items:start}
 .train__title{font-size:clamp(28px,3.4vw,44px);font-weight:900;font-stretch:90%;text-transform:uppercase;margin-bottom:12px}
 .train__head p{margin:0 0 22px;font-size:17px}
-.train__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.train__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;grid-column:2}
+.train__photos{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.train__photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .train__card{background:var(--ivory);border-radius:var(--radius);padding:22px}
 .train__card--dark{background:var(--black);color:var(--ivory)}
 .train__tag{display:inline-block;font-family:var(--display);font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.08em;font-size:12px;background:var(--terra);color:var(--ivory);padding:6px 11px;border-radius:99px;margin-bottom:16px}
@@ -412,7 +414,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);margin:0;line-height:1.02;letter-spaci
 .train__card li b{font-size:15px}
 .train__card li span{font-family:var(--display);font-weight:900;font-size:30px;line-height:1.1;color:var(--terra)}
 .train__card--dark li span{color:var(--orange);font-size:24px}
-@media (max-width:1000px){.train{grid-template-columns:1fr}.train__cards{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.train{grid-template-columns:1fr}.train__cards{grid-template-columns:1fr 1fr;grid-column:auto}.train__photos{grid-row:auto}}
 @media (max-width:560px){.train__cards{grid-template-columns:1fr}}
 /* logo presidencia */
 .partners__pres{height:clamp(56px,8vw,84px);width:auto}
